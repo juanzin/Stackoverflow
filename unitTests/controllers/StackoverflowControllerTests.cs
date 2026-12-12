@@ -23,5 +23,16 @@ namespace unitTests.controllers
             // Assert
             Assert.Equal(new string[] { "value1", "value2" }, result);
         }
+
+        [Fact]
+        public void Get_Returnsvalue_OK()
+        {
+            // Arrange
+
+            // Act
+            var result = _controller.Get(1);
+            // Assert
+            Assert.Equal("value1", result);
+        }
     }
 }
