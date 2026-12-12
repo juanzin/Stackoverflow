@@ -1,0 +1,73 @@
+
+# ==========================================
+# Pipeline information
+# ==========================================
+name: stackoverflow-CI
+
+# ==========================================
+# Trigger configuration
+# ==========================================
+trigger:
+  branches:
+    include:
+      - Release/IR0
+
+# Execute validation when a PR targets main
+pr:
+  branches:
+    include:
+      - Release/IR0
+
+# ==========================================
+# Build agent
+# ==========================================
+pool:
+  vmImage: 'ubuntu-latest'
+
+# ==========================================
+# Variables
+# ==========================================
+variables:
+  buildConfiguration: 'Release'
+  solution: '**/*.slnx'
+  testProjects: '**/unitTests/*.csproj'
+
+# ==========================================
+# CI Pipeline
+# ==========================================
+steps:
+
+  # 1. Download source code
+  - checkout: self
+    displayName: 'Checkout source code'
+
+  # 2. Install .NET 10 SDK
+  - task: UseDotNet@2
+    displayName: 'Install .NET 10 SDK'
+    inputs:
+      packageType: 'sdk'
+      version: '10.0.x'
+
+  # 3. Restore NuGet dependencies
+  - task: DotNetCoreCLI@2
+    displayName: 'Restore NuGet packages'
+    inputs:
+      command: 'restore'
+      projects: '$(solution)'
+
+  # 4. Build solution
+  - task: DotNetCoreCLI@2
+    displayName: 'Build solution'
+    inputs:
+      command: 'build'
+      projects: '$(solution)'
+      arguments: '--configuration $(buildConfiguration) --no-restore'
+
+  # 5. Execute xUnit unit tests
+  - task: DotNetCoreCLI@2
+    displayName: 'Run xUnit unit tests'
+    inputs:
+      command: 'test'
+      projects: '$(testProjects)'
+      arguments: '--configuration $(buildConfiguration) --no-build --no-restore'
+      publishTestResults: true
