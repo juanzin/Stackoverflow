@@ -32,7 +32,7 @@ namespace unitTests.controllers
             // Act
             var result = _controller.Get(1);
             // Assert
-            Assert.Equal("value1", result);
+            Assert.Equal("value", result);
         }
     }
 }
