@@ -83,7 +83,6 @@ steps:
         --configuration $(buildConfiguration)
         --no-build
         --collect:"XPlat Code Coverage"
-        --results-directory $(Agent.TempDirectory)/TestResults
       publishTestResults: true
 
   # Publish coverage report
