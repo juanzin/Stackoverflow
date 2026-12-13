@@ -10,7 +10,7 @@ name: stackoverflow-CI
 trigger:
   branches:
     include:
-      -main
+      - main
       - Release/IR0
 
 # Execute validation when a PR targets main
