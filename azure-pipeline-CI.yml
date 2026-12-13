@@ -49,7 +49,7 @@ steps:
       packageType: 'sdk'
       version: '10.0.x'
   # Initialize SonarCloud
-  - task: SonarCloudPrepare@4
+  - task: SonarCloudPrepare@5.0.0
     displayName: 'Prepare SonarCloud Analysis'
     inputs:
       SonarCloud: 'stackoverflow'
