@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace stackoverflow_api.Controllers
+namespace stackoverflow_api.Presentation.Controllers
 {
     [ApiController]
     [Route("[controller]")]

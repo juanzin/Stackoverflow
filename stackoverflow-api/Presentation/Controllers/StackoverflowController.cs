@@ -2,12 +2,18 @@
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
-namespace stackoverflow_api.Controllers
+namespace stackoverflow_api.Presentation.Controllers
 {
     [Route("api/stackoverflow")]
     [ApiController]
     public class StackoverflowController : ControllerBase
     {
+        private readonly ILogger<StackoverflowController> _logger;
+        public StackoverflowController(ILogger<StackoverflowController> logger)
+        {
+            _logger = logger;
+        }
+
         // GET: api/<StackoverflowController>
         [HttpGet]
         public IEnumerable<string> Get()
