@@ -1,4 +1,6 @@
-﻿using stackoverflow_api.Presentation.Controllers;
+﻿using Microsoft.Extensions.Logging;
+using Moq;
+using stackoverflow_api.Presentation.Controllers;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,10 +9,12 @@ namespace unitTests.controllers
 {
     public class StackoverflowControllerTests
     {
+        private readonly Mock<ILogger<StackoverflowController>> _loggerMock;
         private readonly StackoverflowController _controller;
         public StackoverflowControllerTests() {
             // instantiate the controller here
-            _controller = new StackoverflowController();
+            _loggerMock = new Mock<ILogger<StackoverflowController>>();
+            _controller = new StackoverflowController(_loggerMock.Object);
         }
 
         [Fact]
